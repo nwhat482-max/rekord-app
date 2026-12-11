@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>РЕКОРД · материалы</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:'Bebas';src:url(fonts/BebasNeue-Bold.otf) format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url(fonts/f105.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url(fonts/f107.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Marck';font-display:swap;src:url(fonts/f13.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Marck';font-display:swap;src:url(fonts/f12.woff2) format('woff2');unicode-range:U+0000-00FF}
+
+:root{
+  --bg:#0a0a0b; --card:#141416; --card2:#1b1b1e; --line:rgba(255,255,255,.08);
+  --text:#f4efe6; --muted:#97938c; --gold:#d8b673;
+  --g1:#efd7a2; --g2:#b48d55;
+  --grad:linear-gradient(135deg,var(--g1),var(--g2));
+  --tab:72px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#shell{max-width:440px;margin:0 auto;min-height:100vh;position:relative;background:var(--bg)}
+
+/* fake TG header (only outside Telegram) */
+.tgbar{display:none;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;color:#111;position:sticky;top:0;z-index:30}
+.no-tg .tgbar{display:flex}
+.tgbar .c{text-align:center;line-height:1.15}.tgbar b{font-size:17px}.tgbar small{display:block;color:#888;font-size:13px}
+.tgbar .r{width:40px;height:40px;border-radius:50%;background:#f1f1f3;display:grid;place-items:center;font-size:18px}
+
+.view{padding:22px 20px calc(var(--tab) + 110px)}
+.lbl{font-size:12px;letter-spacing:.22em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.h-bebas{font-family:'Bebas',sans-serif;font-weight:700;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+.script{font-family:'Marck',cursive;color:var(--gold);line-height:1}
+
+/* home header */
+.hero{display:flex;justify-content:space-between;align-items:flex-start}
+.hero h1{font-size:64px;margin:6px 0 0}
+.hero .script{font-size:40px;margin-top:-2px}
+.ava{width:66px;height:66px;border-radius:50%;padding:2px;background:var(--grad);flex:none}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--bg)}
+.access{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 16px 6px 6px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.access img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.access span{color:var(--gold)}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px}
+.sec h2{font-size:34px;margin:0}
+.sec .more{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--muted)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(216,182,115,.28),transparent 55%);pointer-events:none}
+.start{padding:24px 22px;cursor:pointer}
+.start h3{font-size:58px;margin:12px 0 10px}
+.start p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:270px}
+.playrow{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700;font-size:15px}
+.pbtn{width:48px;height:48px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(216,182,115,.25)}
+.pbtn svg{width:16px;height:16px;fill:#1a1408}
+.pbtn.sm{width:42px;height:42px}
+
+/* chips */
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:11px 18px;border-radius:30px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
+.chip i{font-style:normal;color:var(--muted);margin-left:4px}
+.chip.on{background:var(--grad);color:#1a1408;border-color:transparent}.chip.on i{color:#5b4520}
+
+/* feed */
+.item{display:flex;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item .meta{font-size:12px;color:var(--muted);font-weight:600}
+.item .meta b{color:var(--gold);letter-spacing:.18em;font-weight:800;margin-right:4px}
+.item .t{font-weight:800;font-size:17px;line-height:1.3;margin-top:6px}
+.item .d{color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:4px}
+.item .grow{flex:1;min-width:0}
+.bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar>div{height:100%;background:var(--grad)}
+
+/* rubrics */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.rub{padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.rub .em{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:20px}
+.rub h3{font-size:30px;margin:14px 0 2px}
+.rub small{color:var(--muted);font-weight:600}
+
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:17px;margin-bottom:18px}
+.back svg{width:10px;height:18px;stroke:var(--gold);fill:none;stroke-width:2.4}
+
+/* episode */
+.cover{padding:26px 24px 28px;min-height:230px}
+.cover .mic{position:absolute;right:22px;top:22px;width:54px;height:54px;border-radius:16px;background:var(--grad);display:grid;place-items:center}
+.cover .mic svg{width:22px;height:22px;stroke:#1a1408;fill:none;stroke-width:2}
+.cover h1{font-size:68px;margin:40px 0 0;max-width:330px}
+.cover .script{font-size:34px;margin-top:6px}
+.ep-title{font-size:40px;margin:28px 0 8px}
+.dur{color:var(--muted);font-size:15px}.dur b{color:var(--text);margin-left:6px}
+.player{padding:22px 22px 24px;margin-top:22px}
+.seek{position:relative;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek .tr{width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.seek .fill{height:100%;width:0;background:var(--grad)}
+.seek .knob{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--g1);top:4px;margin-left:-7px;left:0;box-shadow:0 0 0 4px rgba(239,215,162,.15)}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:6px}
+.ctrls{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.sq{width:50px;height:46px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sq.on{background:var(--grad);border-color:transparent}.sq.on svg{stroke:#1a1408}
+.rw{width:46px;height:46px;display:grid;place-items:center;position:relative}
+.rw svg,.sq svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:2}
+.rw span{position:absolute;font-size:9px;font-weight:800;top:17px}
+.big{width:74px;height:74px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 26px rgba(216,182,115,.3)}
+.big svg{width:24px;height:24px;fill:#1a1408}
+.about{margin-top:32px}
+.pt{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.pt .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--grad);color:#1a1408;display:grid;place-items:center;font-family:'Bebas';font-size:22px;padding-top:2px}
+.pt p{margin:0;font-weight:700;font-size:16px;line-height:1.4;padding-top:8px}
+
+/* profile */
+.prof{text-align:center;padding-top:10px}
+.prof .ava{width:96px;height:96px;margin:0 auto}
+.prof .ini{width:100%;height:100%;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-family:'Bebas';font-size:44px;border:2px solid var(--bg);color:var(--gold)}
+.prof h2{font-size:40px;margin:16px 0 6px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:20px;background:rgba(216,182,115,.12);color:var(--gold);font-weight:800;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.stat{padding:18px;text-align:left}
+.stat b{font-family:'Bebas';font-size:44px;display:block;line-height:1}
+.stat small{color:var(--muted);font-weight:600;font-size:13px}
+.note{padding:18px;margin-top:12px;display:flex;gap:14px;align-items:center;text-align:left;font-size:14px;line-height:1.45;color:var(--muted)}
+.note img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.note b{color:var(--text)}
+
+.empty{padding:40px 10px;text-align:center;color:var(--muted);line-height:1.5}
+.empty .e{font-size:40px;margin-bottom:10px}
+
+/* locked */
+.locked{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 28px}
+.locked .ava{width:110px;height:110px}
+.locked h1{font-size:60px;margin:26px 0 0}
+.locked .script{font-size:34px}
+.locked p{color:var(--muted);line-height:1.5;font-size:15px;max-width:300px;margin:18px auto 28px}
+.cta{width:100%;max-width:320px;padding:17px;border-radius:18px;background:var(--grad);color:#1a1408;font-weight:800;font-size:16px}
+
+/* mini player */
+.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:416px;display:none;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(30,29,27,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);z-index:20;cursor:pointer}
+.mini.show{display:flex}
+.mini .grow{flex:1;min-width:0}
+.mini .t{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini small{color:var(--muted);font-size:12px;font-weight:600}
+.mini .bar{margin-top:6px}
+
+/* tabbar */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(10,10,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;z-index:25}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--muted);font-size:12px;font-weight:700}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9}
+.tabs button.on{color:var(--gold)}
+.hide-tabs .tabs,.hide-tabs .mini{display:none!important}
+
+.toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-20px);opacity:0;background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div class="tgbar"><div class="r">✕</div><div class="c"><b>РЕКОРД · материалы</b><small>мини-приложение</small></div><div class="r">···</div></div>
+  <main id="view"></main>
+  <div class="mini" id="mini">
+    <div class="grow"><div class="t" id="miniT"></div><small id="miniS"></small><div class="bar"><div id="miniBar" style="width:0"></div></div></div>
+    <button class="pbtn sm" id="miniBtn"></button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-r="#/"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Лента</button>
+    <button data-r="#/rubrics"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Рубрики</button>
+    <button data-r="#/fav"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Избранное</button>
+    <button data-r="#/profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+/* ===== Материалы (демо). Новые выпуски добавляются сюда ===== */
+const EPISODES = [
+  { id:'svyazki', rubric:'Фундамент', file:'audio/svyazki.m4a', dur:'7:08',
+    title:'Мой метод поиска новых связок', cover:'Новые связки', script:'мой метод поиска',
+    desc:'Как через ретроспективу находить, что усилить и что заменить в проекте',
+    points:[
+      'Проект как цветок: зачем постоянно искать новые связки',
+      'Ретроспектива: что сработало хорошо — и как это усилить',
+      'Что сработало плохо — на каком этапе провал и чем его заменить',
+      'Откуда брать идеи: на стыке трендов и запросов аудитории',
+      'Пример из практики: трекер вместо куратора'
+    ]},
+  { id:'tochka', rubric:'Воронки', file:'audio/tochka.m4a', dur:'8:14',
+    title:'Воронка «Точка запроса»', cover:'Точка запроса', script:'концептуальная воронка',
+    desc:'Воронка для аудитории, которая покупает не через боль, а через стратегию',
+    points:[
+      'Почему продавать только через боли уже работает не на всех',
+      'Квиз и трансформация запроса внутри воронки',
+      '«Точка на карте»: показываем человеку его текущий уровень',
+      'Как придумать свою концептуальную упаковку — ранги, цвета, уровни',
+      'Куда вести человека в конце воронки'
+    ]},
+  { id:'web30', rubric:'Продажи', file:'audio/web30.m4a', dur:'10:08',
+    title:'Конверсионный 30-минутный вебинар', cover:'30 минут', script:'конверсионный вебинар',
+    desc:'Структура короткого вебинара, который даёт регистрации, доходимость и оплаты',
+    points:[
+      'Главное правило 30-минутного вебинара — чёткость во всём',
+      'Чёткая тема и сверхсильная причина быть онлайн',
+      'Таймер на весь эфир и супер-бонусы за покупку сейчас',
+      'Тайминг по минутам: 5 орг · 10 контент · 5 продажи · 7 вопросы · 3 призыв',
+      'Для каких чеков и какой аудитории подходит формат'
+    ]},
+  { id:'baza', rubric:'Продукт', file:'audio/baza.m4a', dur:'14:58',
+    title:'Моя система работы с базой', cover:'Работа с базой', script:'моя система',
+    desc:'Красная нить продуктовой линейки, точки перехода и повторные продажи',
+    points:[
+      'Красная нить продуктовой линейки: продукты как бисер на леске',
+      'Входящий и исходящий запрос продукта — на примере миник → флагман → пролонг',
+      'Точки перехода из продукта в продукт: личные касания, чат, эфиры',
+      'Утепление базы: регулярные рассылки, связанные одной темой',
+      'Новые «первые ступеньки»: миники и непродуктовые двери входа'
+    ]},
+];
+const START_ID = 'svyazki';
+const RUBRICS = [
+  {name:'Фундамент', em:'🧱'}, {name:'Продукт', em:'💎'}, {name:'Воронки', em:'🌀'}, {name:'Продажи', em:'🔥'}
+];
+const AUTHOR = 'img/avatar_tg.png';
+
+/* ===== Telegram ===== */
+const tg = window.Telegram && window.Telegram.WebApp;
+const inTG = !!(tg && tg.initData);
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#0a0a0b'); tg.setBackgroundColor('#0a0a0b'); tg.setBottomBarColor && tg.setBottomBarColor('#0a0a0b'); } catch(e){} }
+if (!inTG) document.body.classList.add('no-tg');
+const tgUser = inTG && tg.initDataUnsafe && tg.initDataUnsafe.user;
+const haptic = () => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); } catch(e){} };
+
+/* ===== Хранилище ===== */
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem('rek_'+k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('rek_'+k, JSON.stringify(v)); }
+};
+let favs = store.get('favs', []);
+let pos = store.get('pos', {});      // id -> {t, d}
+let speed = store.get('speed', 1);
+
+/* ===== Утилиты ===== */
+const $ = s => document.querySelector(s);
+const ep = id => EPISODES.find(e => e.id === id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const durSec = d => { const [m,s] = d.split(':').map(Number); return m*60+s; };
+const plural = (n, a, b, c) => { const m10=n%10, m100=n%100; return n+' '+(m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c)); };
+const pods = n => plural(n,'подкаст','подкаста','подкастов');
+const progress = id => { const p = pos[id]; if(!p) return 0; const d = p.d || durSec(ep(id).dur); return Math.min(1, p.t/d); };
+const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),1800); };
+
+const IC = {
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
+  chev:'<svg viewBox="0 0 10 18"><path d="M8.5 1.5 1.5 9l7 7.5"/></svg>',
+  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  back15:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 3v4h4"/></svg>',
+  fwd15:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v4h-4"/></svg>',
+  mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+};
+
+/* ===== Плеер ===== */
+const audio = $('#audio');
+let cur = null;
+function load(id){
+  if (cur === id) return;
+  cur = id; const e = ep(id);
+  audio.src = e.file; audio.playbackRate = speed;
+  const p = pos[id];
+  audio.addEventListener('loadedmetadata', function f(){ audio.removeEventListener('loadedmetadata', f);
+    if (p && p.t && p.t < audio.duration - 5) audio.currentTime = p.t; audio.playbackRate = speed; }, {once:true});
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({title:e.title, artist:'РЕКОРД · '+e.rubric, artwork:[{src:AUTHOR, sizes:'296x296', type:'image/png'}]});
+    navigator.mediaSession.setActionHandler('seekbackward', ()=>skip(-15));
+    navigator.mediaSession.setActionHandler('seekforward', ()=>skip(15));
+  }
+}
+function toggle(id){
+  haptic();
+  if (id && id !== cur) { load(id); audio.play(); }
+  else if (audio.paused) audio.play(); else audio.pause();
+}
+function skip(s){ haptic(); if(!cur) return; audio.currentTime = Math.max(0, Math.min((audio.duration||1e9)-0.5, audio.currentTime + s)); }
+let lastSave = 0;
+function savePos(force){
+  if (!cur || !audio.duration) return;
+  pos[cur] = {t: audio.currentTime, d: audio.duration};
+  if (force || Date.now() - lastSave > 3000) { store.set('pos', pos); lastSave = Date.now(); }
+}
+audio.addEventListener('timeupdate', () => { savePos(); syncPlayer(); });
+['play','pause','ended','loadedmetadata'].forEach(ev => audio.addEventListener(ev, () => { savePos(true); syncPlayer(); }));
+
+function syncPlayer(){
+  const playing = !audio.paused;
+  document.querySelectorAll('[data-play]').forEach(b => { b.innerHTML = (playing && b.dataset.play === cur) ? IC.pause : IC.play; });
+  const route = location.hash;
+  const m = $('#mini');
+  if (cur && !route.startsWith('#/ep/'+cur)) {
+    m.classList.add('show');
+    $('#miniT').textContent = ep(cur).title;
+    $('#miniS').textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration || durSec(ep(cur).dur));
+    $('#miniBar').style.width = (100*progress(cur))+'%';
+    $('#miniBtn').innerHTML = playing ? IC.pause : IC.play;
+  } else m.classList.remove('show');
+  const sk = $('#seek');
+  if (sk && sk.dataset.id) {
+    const id = sk.dataset.id, d = (id===cur && audio.duration) || durSec(ep(id).dur);
+    const t = id===cur ? audio.currentTime : (pos[id]?.t || 0);
+    const pc = 100*Math.min(1, t/d);
+    $('#fill').style.width = pc+'%'; $('#knob').style.left = pc+'%';
+    $('#tNow').textContent = fmt(t); $('#tDur').textContent = fmt(d);
+    $('#big').innerHTML = (playing && id===cur) ? IC.pause : IC.play;
+  }
+}
+$('#miniBtn').onclick = e => { e.stopPropagation(); toggle(); };
+$('#mini').onclick = () => { if (cur) location.hash = '#/ep/'+cur; };
+
+/* ===== Экраны ===== */
+function feedItem(e){
+  const p = progress(e.id);
+  return `<div class="item" data-go="#/ep/${e.id}">
+    <div class="grow">
+      <div class="meta"><b>ПОДКАСТ</b>· ${esc(e.rubric)} · ${e.dur}</div>
+      <div class="t">${esc(e.title)}</div>
+      <div class="d">${esc(e.desc)}</div>
+      ${p > 0.01 ? `<div class="bar"><div style="width:${p*100}%"></div></div>` : ''}
+    </div>
+    <button class="pbtn sm" data-play="${e.id}">${IC.play}</button>
+  </div>`;
+}
+let filter = 'Все';
+function Home(){
+  const s = ep(START_ID);
+  const chips = [['Все', EPISODES.length], ...RUBRICS.map(r => [r.name, EPISODES.filter(e=>e.rubric===r.name).length]).filter(r=>r[1])];
+  const list = EPISODES.filter(e => filter==='Все' || e.rubric===filter);
+  return `<div class="view fade">
+    <div class="hero">
+      <div><div class="lbl">Рекорд</div><h1 class="h-bebas">Материалы</h1><div class="script">программы</div></div>
+      <div class="ava"><img src="${AUTHOR}" alt=""></div>
+    </div>
+    <div class="access"><img src="${AUTHOR}" alt="">Вам доступно: <span>${pods(EPISODES.length)}</span></div>
+
+    <div class="sec"><h2 class="h-bebas">Начните отсюда</h2><span class="more">ГЛАВНОЕ</span></div>
+    <div class="card glow start" data-go="#/ep/${s.id}">
+      <div class="lbl">Подкаст · ${esc(s.rubric)}</div>
+      <h3 class="h-bebas">${esc(s.cover)}</h3>
+      <p>${esc(s.desc)}</p>
+      <div class="playrow"><button class="pbtn" data-play="${s.id}">${IC.play}</button>Слушать · ${s.dur}</div>
+    </div>
+
+    <div class="sec"><h2 class="h-bebas">Лента</h2></div>
+    <div class="chips">${chips.map(([n,c]) => `<button class="chip ${n===filter?'on':''}" data-filter="${esc(n)}">${esc(n)}<i>${c}</i></button>`).join('')}</div>
+    <div>${list.map(feedItem).join('')}</div>
+  </div>`;
+}
+function Rubrics(){
+  return `<div class="view fade">
+    <div class="lbl">Рекорд</div><h1 class="h-bebas" style="font-size:56px;margin:6px 0 0">Рубрики</h1>
+    <div class="grid">${RUBRICS.map(r => { const n = EPISODES.filter(e=>e.rubric===r.name).length;
+      return `<div class="card glow rub" data-go="#/rubric/${encodeURIComponent(r.name)}"><div class="em">${r.em}</div><div><h3 class="h-bebas">${esc(r.name)}</h3><small>${pods(n)}</small></div></div>`; }).join('')}</div>
+  </div>`;
+}
+function Rubric(name){
+  const list = EPISODES.filter(e => e.rubric === name);
+  return `<div class="view fade">
+    <button class="back" data-back>${IC.chev}Рубрики</button>
+    <div class="lbl">Рубрика</div><h1 class="h-bebas" style="font-size:56px;margin:6px 0 10px">${esc(name)}</h1>
+    ${list.map(feedItem).join('') || '<div class="empty">Скоро здесь появятся выпуски</div>'}
+  </div>`;
+}
+function Fav(){
+  const list = EPISODES.filter(e => favs.includes(e.id));
+  return `<div class="view fade">
+    <div class="lbl">Рекорд</div><h1 class="h-bebas" style="font-size:56px;margin:6px 0 10px">Избранное</h1>
+    ${list.length ? list.map(feedItem).join('') : `<div class="empty"><div class="e">🔖</div>Сохраняйте важные выпуски —<br>нажмите на закладку в плеере</div>`}
+  </div>`;
+}
+function Profile(){
+  const name = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : 'Участник';
+  const photo = tgUser && tgUser.photo_url;
+  const done = EPISODES.filter(e => progress(e.id) > 0.9).length;
+  const started = EPISODES.filter(e => progress(e.id) > 0.01).length;
+  return `<div class="view fade prof">
+    <div class="ava">${photo ? `<img src="${esc(photo)}" alt="">` : `<div class="ini">${esc(name[0] || 'У')}</div>`}</div>
+    <h2 class="h-bebas">${esc(name)}</h2>
+    <div class="badge">✓ Доступ открыт · РЕКОРД</div>
+    <div class="stats">
+      <div class="card stat"><b>${done}<span style="color:var(--muted);font-size:26px"> / ${EPISODES.length}</span></b><small>прослушано полностью</small></div>
+      <div class="card stat"><b>${favs.length}</b><small>в избранном</small></div>
+    </div>
+    <div class="card note"><img src="${AUTHOR}" alt=""><div><b>Материалы обновляются.</b> Новые подкасты, схемы и записи созвонов появятся здесь — бот пришлёт уведомление.</div></div>
+    ${started ? '' : ''}
+  </div>`;
+}
+function Episode(id){
+  const e = ep(id); if (!e) return Home();
+  const fav = favs.includes(id);
+  return `<div class="view fade">
+    <button class="back" data-back>${IC.chev}Лента</button>
+    <div class="card glow cover">
+      <div class="lbl">Подкаст · ${esc(e.rubric)}</div>
+      <div class="mic">${IC.mic}</div>
+      <h1 class="h-bebas">${esc(e.cover)}</h1>
+      <div class="script">${esc(e.script)}</div>
+    </div>
+    <h2 class="h-bebas ep-title">Подкаст: ${esc(e.title)}</h2>
+    <div class="dur">Длительность:<b>${e.dur}</b></div>
+
+    <div class="card player">
+      <div class="seek" id="seek" data-id="${id}"><div class="tr"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div></div>
+      <div class="times"><span id="tNow">0:00</span><span id="tDur">${e.dur}</span></div>
+      <div class="ctrls">
+        <button class="sq" id="spd">${speed}×</button>
+        <button class="rw" id="b15">${IC.back15}<span>15</span></button>
+        <button class="big" id="big">${IC.play}</button>
+        <button class="rw" id="f15">${IC.fwd15}<span>15</span></button>
+        <button class="sq ${fav?'on':''}" id="favb">${IC.mark}</button>
+      </div>
+    </div>
+
+    <div class="about"><div class="lbl">О чём выпуск</div>
+      ${e.points.map((p,i) => `<div class="pt"><div class="n">${String(i+1).padStart(2,'0')}</div><p>${esc(p)}</p></div>`).join('')}
+    </div>
+  </div>`;
+}
+function Locked(){
+  return `<div class="locked fade">
+    <div class="ava"><img src="${AUTHOR}" alt=""></div>
+    <h1 class="h-bebas">Доступ закрыт</h1>
+    <div class="script">только для участников</div>
+    <p>Материалы доступны только участникам программы. Если вы уже участник — запросите доступ, я открою его лично.</p>
+    <button class="cta" id="req">Запросить доступ</button>
+  </div>`;
+}
+
+/* ===== Роутер ===== */
+function render(){
+  const h = location.hash || '#/';
+  let html, tab = h;
+  document.body.classList.remove('hide-tabs');
+  if (h.startsWith('#/ep/')) { html = Episode(h.slice(5)); tab = '#/'; }
+  else if (h.startsWith('#/rubric/')) { html = Rubric(decodeURIComponent(h.slice(9))); tab = '#/rubrics'; }
+  else if (h === '#/rubrics') html = Rubrics();
+  else if (h === '#/fav') html = Fav();
+  else if (h === '#/profile') html = Profile();
+  else if (h === '#/locked') { html = Locked(); document.body.classList.add('hide-tabs'); }
+  else { html = Home(); tab = '#/'; }
+  $('#view').innerHTML = html;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.r === tab));
+  const sub = h.startsWith('#/ep/') || h.startsWith('#/rubric/');
+  if (tg && tg.BackButton) { sub ? tg.BackButton.show() : tg.BackButton.hide(); }
+  window.scrollTo(0, 0);
+  bindEpisode();
+  syncPlayer();
+}
+function goBack(){ haptic(); if (history.length > 1) history.back(); else location.hash = '#/'; }
+if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
+
+document.addEventListener('click', e => {
+  const play = e.target.closest('[data-play]'); if (play) { e.stopPropagation(); toggle(play.dataset.play); return; }
+  const f = e.target.closest('[data-filter]'); if (f) { haptic(); filter = f.dataset.filter; render(); return; }
+  if (e.target.closest('[data-back]')) { goBack(); return; }
+  const go = e.target.closest('[data-go]'); if (go) { haptic(); location.hash = go.dataset.go; return; }
+  const t = e.target.closest('.tabs button'); if (t) { haptic(); filter = 'Все'; location.hash = t.dataset.r; return; }
+  if (e.target.closest('#req')) { haptic(); toast('Запрос отправлен — я скоро открою доступ'); }
+});
+
+function bindEpisode(){
+  const sk = $('#seek'); if (!sk) return;
+  const id = sk.dataset.id;
+  $('#big').onclick = () => toggle(id);
+  $('#b15').onclick = () => { if (cur!==id) load(id); skip(-15); };
+  $('#f15').onclick = () => { if (cur!==id) load(id); skip(15); };
+  $('#spd').onclick = () => { haptic(); const s=[1,1.25,1.5,2]; speed = s[(s.indexOf(speed)+1)%s.length]; audio.playbackRate = speed; store.set('speed', speed); $('#spd').textContent = speed+'×'; };
+  $('#favb').onclick = () => { haptic(); const i = favs.indexOf(id); i<0 ? favs.push(id) : favs.splice(i,1); store.set('favs', favs);
+    $('#favb').classList.toggle('on', i<0); toast(i<0 ? 'Добавлено в избранное' : 'Убрано из избранного'); };
+  const seekTo = x => { const r = sk.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (x - r.left)/r.width));
+    if (cur !== id) load(id);
+    const apply = () => { audio.currentTime = k * audio.duration; savePos(true); syncPlayer(); };
+    audio.duration ? apply() : audio.addEventListener('loadedmetadata', apply, {once:true}); };
+  let drag = false;
+  sk.addEventListener('pointerdown', e => { drag = true; sk.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  sk.addEventListener('pointermove', e => { if (drag) seekTo(e.clientX); });
+  sk.addEventListener('pointerup', () => drag = false);
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
