@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero .script{font-size:40px;margin-top:-2px}
 .ava{width:66px;height:66px;border-radius:50%;padding:2px;background:var(--grad);flex:none}
 .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--bg)}
-.access{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 16px 6px 6px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.access{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 16px 6px 6px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
 .access img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .access span{color:var(--gold)}
 
@@ -129,6 +129,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .note img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .note b{color:var(--text)}
 
+/* rail of materials */
+.rail{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:none;width:200px;min-height:170px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;scroll-snap-align:start}
+.tile .em{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.tile .em svg{width:22px;height:22px;stroke:#1a1408;fill:none;stroke-width:2}
+.tile .k{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--gold);text-transform:uppercase;margin-top:14px}
+.tile .tt{font-weight:800;font-size:15px;line-height:1.3;margin-top:6px}
+.pbtn.ghost{background:var(--card2);border:1px solid var(--line);box-shadow:none}
+.pbtn.ghost svg{fill:none;stroke:var(--gold);stroke-width:2;width:20px;height:20px}
+.cover .mic svg{fill:none}
+.cover .lbl{padding-right:64px}
+.openrow{display:flex;gap:12px;margin-top:22px;align-items:center}
+.openrow .cta{flex:1;max-width:none}
+.openrow .sq{height:54px;width:58px;border-radius:18px}
 .empty{padding:40px 10px;text-align:center;color:var(--muted);line-height:1.5}
 .empty .e{font-size:40px;margin-bottom:10px}
 
@@ -212,7 +227,7 @@ const EPISODES = [
       'Тайминг по минутам: 5 орг · 10 контент · 5 продажи · 7 вопросы · 3 призыв',
       'Для каких чеков и какой аудитории подходит формат'
     ]},
-  { id:'baza', rubric:'Продукт', file:'audio/baza.m4a', dur:'14:58',
+  { id:'baza', rubric:'Продажи', file:'audio/baza.m4a', dur:'14:58',
     title:'Моя система работы с базой', cover:'Работа с базой', script:'моя система',
     desc:'Красная нить продуктовой линейки, точки перехода и повторные продажи',
     points:[
@@ -223,10 +238,117 @@ const EPISODES = [
       'Новые «первые ступеньки»: миники и непродуктовые двери входа'
     ]},
 ];
+
+/* ===== Остальные материалы (в демо — без файлов, только карточки) ===== */
+// P(id, рубрика, длительность, название, обложка, подпись, описание, пункты, доп. поля)
+const P = (id, rubric, dur, title, cover, script, desc, points, x={}) => ({id, rubric, dur, title, cover, script, desc, points, type:'pod', ...x});
+// D(...) — таблица / шаблон / видео без длительности
+const D = (id, rubric, kind, title, cover, script, desc, points, x={}) => ({id, rubric, kind, title, cover, script, desc, points, type:'doc', ...x});
+EPISODES.push(
+  // Фундамент
+  P('strat','Фундамент','20:56','Какие бывают стратегии запуска','Стратегии','под ваш запуск','Как создать и подобрать правильную стратегию под запуск',
+    ['На чём строятся вообще все стратегии. База','Метод RAV: как разложить по нему весь проект','Пересечение, на котором создаются эффективные стратегии']),
+  P('raspak','Фундамент','21:52','Как выявить суперсилы эксперта','Распаковка','суперсилы эксперта','Как я провожу распаковки, на что обращаю внимание и что важно',
+    ['Два главных блока вопросов на распаковке','Как выявить истинные ценности человека','Что делать с распаковкой потом','Фишки эффективной распаковки']),
+  P('castdev','Фундамент','36:38','Кастдев','Кастдев','глубинные ответы','Где искать людей, сколько опрашивать и как получать глубинные ответы',
+    ['Где искать людей на кастдев и как их приглашать — чтобы они пришли','Сколько человек надо опрашивать','В чём 80% успеха кастдева','Правила получения глубинных ответов','Методика проведения кастдева','Продавать ли на кастдевах и как']),
+  D('castdev-q','Фундамент','Google Docs','Список вопросов для кастдева','Вопросы','для кастдева','Список, который я использовала на своём запуске в блоге',
+    ['Готовый список вопросов для кастдева','Вопросы сгруппированы по блокам','Адаптируйте вопросы под себя и свой проект']),
+  P('konk','Фундамент','12:28','Анализ конкурентов','Конкуренты','внешний и внутренний','Прямые и косвенные конкуренты и как применить анализ на запуске',
+    ['Прямые и косвенные конкуренты','Внешний и внутренний анализ конкурентов','Как потом применить анализ конкурентов на запуске']),
+  P('fastmoney','Фундамент','10:35','Первые быстрые деньги на запуске','Быстрые деньги','на запуске','4 проверенных способа, которые я постоянно использую на запусках',
+    ['4 проверенных способа получить первые деньги на запуске','Которые я постоянно использую на своих запусках']),
+  P('lineika','Продукт','20:13','Продуктовая линейка','Продуктовая линейка','7 продуктов','Как с микропродуктами зарабатывать с каждого клиента в 2–3 раза больше',
+    ['7 продуктов полной продуктовой линейки','Фатальная ошибка в создании микропродуктов, из-за которой люди потом не покупают основной продукт','Как создавать каждый из микропродуктов','Как с помощью микропродуктов зарабатывать с каждого клиента в 2–3 раза больше'], {tags:['Фундамент']}),
+  P('peregovory','Фундамент','37:25','Переговоры с экспертом','Переговоры','с экспертом','Как вести разговор с экспертом и продать продюсирование с фиксом',
+    ['Как вести разговор с потенциальным экспертом на запуск','Какие вопросы задать эксперту','Как мягко вывести на продажи и сделать предложение, от которого не отказываются','Техники «растопить лёд» и «зеркало»','Как продать продюсирование с фиксом','Возражения эксперта: «дорого», «а получится ли результат?», «я подумаю»']),
+  D('decomp','Фундамент','Таблица','Таблица декомпозиции запуска','Декомпозиция','расчёт запуска','Пример для расчёта запуска перед стартом',
+    ['Таблица с формулами для холодного запуска через мини-продукты на флагман (платный трафик)','Таблица с формулами для тёплого запуска через разные касания и воронки (без закупки трафика)']),
+  D('workspace','Фундамент','Шаблон Notion','Универсальное рабочее пространство запуска','Рабочее пространство','для запуска','Дашборды и таблицы, чтобы удобно вести запуски',
+    ['Дашборд ключевых задач','Таблица пов-треков','Таблица контента по площадкам','Список задач по участникам команды','Банк решений','Финансы проекта: план/факт и декомпозиция']),
+  // Контент
+  P('matrix','Контент','23:11','Прогрев: матрица осознанности и пов-треки','Матрица','осознанности','Прогрев через матрицу осознанности и повествовательные треки',
+    ['Прогрев через матрицу осознанности: что это и как конкретно делать','Прогрев через повествовательные треки: как конкретно применять']),
+  P('content','Контент','37:00','Как снимать, держать вовлечение и прогревать к продажам','Прогрев','вовлечение и продажи','Из чего состоит ежедневный контент и фундамент прогрева',
+    ['Из чего состоит ежедневный контент и как понять, что снимать','Из чего состоит фундамент прогрева','Как прогревать к личности, экспертности и продукту','Как держать вовлечённость: техники и алгоритм внедрения','Как сделать сторис интересными — взгляд после 4 лет сторис на запусках']),
+  P('reels','Контент','17:42','Как снимать рилс, которые приносят аудиторию и продажи','Рилс','аудитория и продажи','Форматы рилс для набора и прогрева аудитории',
+    ['Суть рилс и задачи, которые надо выбрать перед съёмкой','Форматы рилс для набора аудитории: фишки и алгоритмы','Форматы рилс для прогрева аудитории: фишки и алгоритмы','Главные правила съёмки','Как кратно увеличить подписки с рилс','Как поднять охваты и вовлечение в сторис через рилс']),
+  P('yt-tg','Контент','7:00','Свежая связка YouTube + Telegram','YouTube + TG','свежая связка','Как на автомате получать ежедневные заявки на продукты',
+    ['Как на автомате получать ежедневные заявки на услуги и продукты с помощью этой связки']),
+  P('tg-content-base','Контент','9:37','База про контент в Telegram','Контент в TG','база','5 типов контента в канале и 4 ошибки, которые мешают продажам',
+    ['5 типов контента в Telegram, с помощью которых мы делаем запуск','4 «ошибки» в ведении канала, которые мешают продажам']),
+  D('content-table','Контент','Шаблон Notion','Таблица контента по площадкам','Контент-план','по площадкам','Где какие касания и темы раскрывать в течение недели',
+    ['Наглядно: где какие касания и какие темы раскрыть в течение недели','Фильтр автоматически обновляется каждую неделю','Контентные единицы в формате доски','Пример-шаблон: скопируйте себе и добавляйте свои единицы контента']),
+  D('povtreki','Контент','Notion + видео','Повествовательные треки: таблица-шаблон','Пов-треки','база смыслов','Как собрать смыслы в треки и раскрывать их последовательно',
+    ['Доска смыслов по тегам: боли, желания, заблуждения, триггеры к покупке, продукт','У каждой карточки — сегмент ЦА и дата раскрытия','Календарь: все смыслы встают по датам','Фильтры по неделям и тегам','Видео-инструкция, как всё работает']),
+  // Трафик
+  P('insta-ads','Трафик','25:08','Реклама в Instagram','Реклама','в инстаграм','Два вида рекламы, метод «Лепестки» и подачи, которые пробивают слепоту',
+    ['2 вида рекламы в инстаграм: в чём разница и когда какая эффективнее','Метод «Лепестки»','Как находить рекламные площадки','Как писать крутые рекламные подачи и пробить баннерную слепоту','Внешние и внутренние инфоповоды']),
+  P('traffic','Трафик','25:51','Откуда сейчас брать аудиторию для запусков','Трафик','откуда брать аудиторию','6 инструментов в Instagram и 4 способа в Telegram',
+    ['Трафик в Instagram: 6 инструментов привлечения целевой аудитории','Плюсы, минусы и подводные камни каждого','Трафик в Telegram: 4 основных способа']),
+  P('tg-ads','Трафик','12:46','Реклама в телеграм-каналах','Реклама в TG','посевы','Как подобрать каналы и сделать идеальную рекламную подачу',
+    ['Как отслеживать, где рекламируются конкуренты, и результаты их кампаний','Какие подачи заходят у конкурентов и как сделать свою идеальную','На что обратить внимание при выборе каналов','Пошаговая инструкция по подбору каналов для рекламы']),
+  P('after-ads','Трафик','16:52','Путь аудитории после рекламы','После рекламы','куда вести','Куда вести людей с рекламы и как поднять конверсию',
+    ['Что важно сделать на этапе рекламы, чтобы была хорошая конверсия в подписку','Куда вести аудиторию с рекламы: для какого блога и в каком случае','Как технически реализовать переход с рекламы. Варианты воронок','Фишки, как поднять конверсию в следующий шаг после подписки']),
+  // Воронки
+  P('micro','Воронки','39:42','Микроворонки','Микроворонки','4 базовых типа','Как сделать так, чтобы микроворонки продавали ваши продукты',
+    ['Что это такое и как сделать, чтобы они продавали продукты и услуги','4 типа базовых микроворонок и как конкретно их делать','Фишки, которые помогают микроворонкам работать в разы лучше']),
+  P('spiral','Воронки','12:49','Спиральные воронки','Спираль','спиральные воронки','Как повышать осознанность и продавать разные продукты одновременно',
+    ['Что это такое и как быстро повышать уровень осознанности и прогревать','Как продавать разные продукты одновременно','Как монетизировать каждый сегмент аудитории']),
+  P('artefact','Воронки','5:56','Воронка «Вопрос-артефакт»','Вопрос-артефакт','новая воронка','4 этапа воронки и ключевое, чтобы она работала',
+    ['4 этапа этой воронки','Ключевое, что нужно, чтобы эта воронка работала']),
+  D('funnels-docs','Воронки','Google Docs','Фундаментальные воронки для старта проекта','Воронки','для старта','Структура воронок и шаги — легко передать техспециалисту',
+    ['4 примера воронок с прописанной структурой и последовательностью шагов','Сценарий VSL-видео для воронки','Логика сохраняется — воронку легко передать в сборку техническому специалисту']),
+  D('vsl','Воронки','Видео','VSL-видео для воронки: пример','VSL','пример видео','Как выглядит продающее видео внутри воронки',
+    ['Готовый пример VSL-видео из реального проекта','Как строится сценарий: от проблемы к авторскому методу'], {video:true}),
+  // Продажи
+  P('sales-tips','Продажи','10:33','Фишки продаж: что прямо сейчас увеличит продажи','Фишки продаж','рекордные запуски','Из чего получаются рекордные запуски по выручке',
+    ['Главные составляющие больших продаж: из чего получаются рекордные запуски','Фишки при продажах на созвонах, чтобы увеличить конверсию в оплату','Фишки при продажах на мероприятиях: конверсия в заявку и автооплату','Техника проверки себя на готовность к продажам']),
+  P('dozhim','Продажи','6:32','Техника дожимных крючков','Дожим','крючки','Что делать, если покупают хуже, чем вы ожидали',
+    ['Что делать, если люди не покупают или покупают хуже, чем ожидали','Лучшая техника по дожиму']),
+  P('okoshki','Продажи','6:52','Метод продаж через «узкие окошки»','Узкие окошки','новый метод продаж','Как держать ажиотаж в течение всех продаж',
+    ['Как стимулировать продажи','Как поддерживать высокий уровень ажиотажа в течение всех продаж']),
+  P('double','Продажи','6:33','Метод «двойного оффера»','Двойной оффер','метод','Как люди быстрее переходят из продукта в продукт',
+    ['Как работает метод двойного оффера','Как сделать так, чтобы люди быстрее переходили из продукта в продукт']),
+  P('triggers','Продажи','9:29','Продуктовые триггеры','Триггеры','сверхценные продукты','Чтобы люди не уходили «подумать» и не ждали следующего потока',
+    ['Как сделать свои продукты сверхценными для людей','Как сделать, чтобы люди покупали и не уходили «подумать»','Как убрать «я приду на следующий поток»']),
+  P('mastermind','Продажи','11:06','Структура мастермайнда','Мастермайнд','продающий формат','5 этапов конверсионного мастермайнда',
+    ['5 этапов конверсионного мастермайнда','Фишки продающего мастермайнда']),
+  // Продукт
+  P('p-products','Продукт','12:03','Принцип «П-продуктов»','П-продукты','принцип','Как сделать, чтобы люди больше покупали флагман',
+    ['Что это такое и как сделать, чтобы люди больше покупали флагман','2 вещи, которые стимулируют людей переходить из продукта в продукт']),
+  // Команда
+  P('team','Команда','22:38','Всё про работу с командой','Команда','всё про работу','Как я работаю 3–4 часа в день даже в разгар запуска',
+    ['Принципы, благодаря которым я работаю 3–4 часа в день даже в разгар запуска','Все фишки, как сделать команду эффективной','Как нанимать людей и на что обращать внимание. Воронка найма','С чего начать найм команды']),
+  // Telegram
+  P('objection','Telegram','6:03','Воронка «Кнопка-возражение»','Кнопка-возражение','воронка','Как быстро и просто закрывать возражения на продукт',
+    ['Как быстро и просто закрывать возражения аудитории на продукт','Подходит, если люди спрашивают про продукт, но не покупают','…или если смотрят много людей, а покупают единицы']),
+  P('referral','Telegram','9:24','Реферальная воронка','Рефералка','бесплатный трафик','Как привлекать бесплатный трафик через текущую аудиторию',
+    ['Как привлекать бесплатный трафик, используя свою текущую аудиторию','Фишки и механики, чтобы воронка реально работала и давала результат']),
+  P('tg-source','Telegram','16:17','Как выбрать источник трафика для ТГ-канала','Трафик в TG','самое важное','Самое важное про рекламу в Telegram',
+    ['Какие рабочие варианты привлечения трафика есть сейчас','Что лучше работает в рекламе внутри Telegram и кому что выбрать','На чём делать акцент в рекламе','Фишки, которые я использую в своих проектах']),
+  P('tg-content','Telegram','9:07','Как вести контент в Telegram','Канал','с отдачей','2 варианта ведения канала, которые лучше всего влияют на продажи',
+    ['Для тех, кто только начинает вести канал или хочет большей отдачи','2 варианта ведения каналов, которые лучше всего влияют на продажи']),
+  P('tg-sales','Telegram','7:05','Как продавать через Telegram','Продажи в TG','2 формата','2 самых эффективных формата продаж в каналах',
+    ['2 самых эффективных формата продаж в каналах, которые я чаще всего использую']),
+  P('mini-flag','Telegram','12:28','Как продавать из мини-продуктов большие флагманы','Мини и флагман','путь клиента','Чтобы после недорогих продуктов покупали большие',
+    ['Фишки, чтобы люди после недорогих продуктов покупали большие','Ошибки, на которых многие всё рушат','Примеры проектов, где этот формат хорошо сработал']),
+  P('why-not','Telegram','10:17','Почему не покупают так много, как хотелось бы','Почему не покупают','разбор','Почему на продажах меньше людей и особенности Telegram',
+    ['Почему на продажах меньше людей, чем хотелось бы','Особенности Telegram как площадки для продаж']),
+  // Записи
+  D('records','Записи','Видео','Записи созвонов группы РЕКОРДА · весна 2026','Записи','созвонов группы','Все групповые созвоны в записи',
+    ['Все созвоны группы в одном месте','Смотрите в удобное время — доступ не ограничен'], {video:true}),
+);
+
 const START_ID = 'svyazki';
+const DOCS = 'Таблицы и шаблоны';
 const RUBRICS = [
-  {name:'Фундамент', em:'🧱'}, {name:'Продукт', em:'💎'}, {name:'Воронки', em:'🌀'}, {name:'Продажи', em:'🔥'}
+  {name:'Фундамент', em:'🧱'}, {name:'Контент', em:'🎬'}, {name:'Трафик', em:'📣'}, {name:'Воронки', em:'🌀'},
+  {name:'Продажи', em:'🔥'}, {name:'Продукт', em:'💎'}, {name:'Команда', em:'🤝'}, {name:'Telegram', em:'✈️'},
+  {name:DOCS, em:'📊'}, {name:'Записи', em:'🎥'}
 ];
+const inRub = (e, name) => name === DOCS ? (e.type === 'doc' && !e.video) : (e.rubric === name || (e.tags || []).includes(name));
+const isPod = e => e.type !== 'doc';
 const AUTHOR = 'img/avatar_tg.png';
 
 /* ===== Telegram ===== */
@@ -254,8 +376,12 @@ const fmt = s => { s = Math.max(0, Math.floor(s||0)); return Math.floor(s/60)+':
 const durSec = d => { const [m,s] = d.split(':').map(Number); return m*60+s; };
 const plural = (n, a, b, c) => { const m10=n%10, m100=n%100; return n+' '+(m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c)); };
 const pods = n => plural(n,'подкаст','подкаста','подкастов');
-const progress = id => { const p = pos[id]; if(!p) return 0; const d = p.d || durSec(ep(id).dur); return Math.min(1, p.t/d); };
-const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),1800); };
+const progress = id => { const p = pos[id]; if(!p || !ep(id) || !ep(id).dur) return 0; const d = p.d || durSec(ep(id).dur); return Math.min(1, p.t/d); };
+const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2600); };
+const coverSize = t => { const L = Math.max(...t.split(/[\s-]+/).map(w => w.length)); return Math.min(68, Math.floor(280 / (L * 0.46))); };
+const typeLabel = e => isPod(e) ? 'Подкаст' : (e.video ? 'Видео' : 'Материал');
+const countLabel = list => { const p = list.filter(isPod).length, m = list.length - p;
+  return [p ? pods(p) : '', m ? plural(m,'материал','материала','материалов') : ''].filter(Boolean).join(' · '); };
 
 const IC = {
   play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
@@ -265,6 +391,9 @@ const IC = {
   back15:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 3v4h4"/></svg>',
   fwd15:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v4h-4"/></svg>',
   mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  video:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>',
 };
 
 /* ===== Плеер ===== */
@@ -283,7 +412,10 @@ function load(id){
     navigator.mediaSession.setActionHandler('seekforward', ()=>skip(15));
   }
 }
+const DEMO_MSG = 'В демо открыты 4 выпуска — этот появится в полной версии';
+function canPlay(id){ const e = ep(id); if (e && e.file) return true; haptic(); toast(DEMO_MSG); return false; }
 function toggle(id){
+  if (id && !canPlay(id)) return;
   haptic();
   if (id && id !== cur) { load(id); audio.play(); }
   else if (audio.paused) audio.play(); else audio.pause();
@@ -326,27 +458,31 @@ $('#mini').onclick = () => { if (cur) location.hash = '#/ep/'+cur; };
 /* ===== Экраны ===== */
 function feedItem(e){
   const p = progress(e.id);
+  const meta = isPod(e) ? `${esc(e.rubric)} · ${e.dur}` : `${esc(e.rubric)} · ${esc(e.kind)}`;
+  const btn = isPod(e) ? `<button class="pbtn sm" data-play="${e.id}">${IC.play}</button>`
+                       : `<button class="pbtn sm ghost" data-go="#/ep/${e.id}">${e.video ? IC.video : IC.doc}</button>`;
   return `<div class="item" data-go="#/ep/${e.id}">
     <div class="grow">
-      <div class="meta"><b>ПОДКАСТ</b>· ${esc(e.rubric)} · ${e.dur}</div>
+      <div class="meta"><b>${typeLabel(e).toUpperCase()}</b>· ${meta}</div>
       <div class="t">${esc(e.title)}</div>
       <div class="d">${esc(e.desc)}</div>
       ${p > 0.01 ? `<div class="bar"><div style="width:${p*100}%"></div></div>` : ''}
     </div>
-    <button class="pbtn sm" data-play="${e.id}">${IC.play}</button>
+    ${btn}
   </div>`;
 }
 let filter = 'Все';
 function Home(){
   const s = ep(START_ID);
-  const chips = [['Все', EPISODES.length], ...RUBRICS.map(r => [r.name, EPISODES.filter(e=>e.rubric===r.name).length]).filter(r=>r[1])];
-  const list = EPISODES.filter(e => filter==='Все' || e.rubric===filter);
+  const chips = [['Все', EPISODES.length], ...RUBRICS.map(r => [r.name, EPISODES.filter(e=>inRub(e, r.name)).length]).filter(r=>r[1])];
+  const list = EPISODES.filter(e => filter==='Все' || inRub(e, filter));
+  const docs = EPISODES.filter(e => !isPod(e));
   return `<div class="view fade">
     <div class="hero">
       <div><div class="lbl">Рекорд</div><h1 class="h-bebas">Материалы</h1><div class="script">программы</div></div>
       <div class="ava"><img src="${AUTHOR}" alt=""></div>
     </div>
-    <div class="access"><img src="${AUTHOR}" alt="">Вам доступно: <span>${pods(EPISODES.length)}</span></div>
+    <div class="access"><img src="${AUTHOR}" alt="">Вам доступно: <span>${pods(EPISODES.filter(isPod).length)}</span></div>
 
     <div class="sec"><h2 class="h-bebas">Начните отсюда</h2><span class="more">ГЛАВНОЕ</span></div>
     <div class="card glow start" data-go="#/ep/${s.id}">
@@ -356,6 +492,11 @@ function Home(){
       <div class="playrow"><button class="pbtn" data-play="${s.id}">${IC.play}</button>Слушать · ${s.dur}</div>
     </div>
 
+    <div class="sec"><h2 class="h-bebas">Таблицы и шаблоны</h2><span class="more" data-go="#/rubric/${encodeURIComponent(DOCS)}">ВСЕ</span></div>
+    <div class="rail">${docs.map(e => `<div class="card glow tile" data-go="#/ep/${e.id}">
+      <div class="em">${e.video ? IC.video : IC.doc}</div>
+      <div><div class="k">${esc(e.kind)}</div><div class="tt">${esc(e.title)}</div></div></div>`).join('')}</div>
+
     <div class="sec"><h2 class="h-bebas">Лента</h2></div>
     <div class="chips">${chips.map(([n,c]) => `<button class="chip ${n===filter?'on':''}" data-filter="${esc(n)}">${esc(n)}<i>${c}</i></button>`).join('')}</div>
     <div>${list.map(feedItem).join('')}</div>
@@ -364,12 +505,12 @@ function Home(){
 function Rubrics(){
   return `<div class="view fade">
     <div class="lbl">Рекорд</div><h1 class="h-bebas" style="font-size:56px;margin:6px 0 0">Рубрики</h1>
-    <div class="grid">${RUBRICS.map(r => { const n = EPISODES.filter(e=>e.rubric===r.name).length;
-      return `<div class="card glow rub" data-go="#/rubric/${encodeURIComponent(r.name)}"><div class="em">${r.em}</div><div><h3 class="h-bebas">${esc(r.name)}</h3><small>${pods(n)}</small></div></div>`; }).join('')}</div>
+    <div class="grid">${RUBRICS.map(r => { const l = EPISODES.filter(e=>inRub(e, r.name));
+      return `<div class="card glow rub" data-go="#/rubric/${encodeURIComponent(r.name)}"><div class="em">${r.em}</div><div><h3 class="h-bebas">${esc(r.name)}</h3><small>${countLabel(l).replace(" · ", "<br>")}</small></div></div>`; }).join('')}</div>
   </div>`;
 }
 function Rubric(name){
-  const list = EPISODES.filter(e => e.rubric === name);
+  const list = EPISODES.filter(e => inRub(e, name));
   return `<div class="view fade">
     <button class="back" data-back>${IC.chev}Рубрики</button>
     <div class="lbl">Рубрика</div><h1 class="h-bebas" style="font-size:56px;margin:6px 0 10px">${esc(name)}</h1>
@@ -387,28 +528,48 @@ function Profile(){
   const name = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : 'Участник';
   const photo = tgUser && tgUser.photo_url;
   const done = EPISODES.filter(e => progress(e.id) > 0.9).length;
-  const started = EPISODES.filter(e => progress(e.id) > 0.01).length;
   return `<div class="view fade prof">
     <div class="ava">${photo ? `<img src="${esc(photo)}" alt="">` : `<div class="ini">${esc(name[0] || 'У')}</div>`}</div>
     <h2 class="h-bebas">${esc(name)}</h2>
     <div class="badge">✓ Доступ открыт · РЕКОРД</div>
     <div class="stats">
-      <div class="card stat"><b>${done}<span style="color:var(--muted);font-size:26px"> / ${EPISODES.length}</span></b><small>прослушано полностью</small></div>
+      <div class="card stat"><b>${done}<span style="color:var(--muted);font-size:26px"> / ${EPISODES.filter(isPod).length}</span></b><small>подкастов прослушано</small></div>
       <div class="card stat"><b>${favs.length}</b><small>в избранном</small></div>
     </div>
     <div class="card note"><img src="${AUTHOR}" alt=""><div><b>Материалы обновляются.</b> Новые подкасты, схемы и записи созвонов появятся здесь — бот пришлёт уведомление.</div></div>
-    ${started ? '' : ''}
+  </div>`;
+}
+function Material(e){
+  const fav = favs.includes(e.id);
+  return `<div class="view fade">
+    <button class="back" data-back>${IC.chev}Назад</button>
+    <div class="card glow cover">
+      <div class="lbl">${esc(e.kind)} · ${esc(e.rubric)}</div>
+      <div class="mic">${e.video ? IC.video : IC.doc}</div>
+      <h1 class="h-bebas" style="font-size:${coverSize(e.cover)}px">${esc(e.cover)}</h1>
+      <div class="script">${esc(e.script)}</div>
+    </div>
+    <h2 class="h-bebas ep-title">${esc(e.title)}</h2>
+    <div class="dur">${esc(e.desc)}</div>
+    <div class="openrow">
+      <button class="cta" id="openm">${e.video ? 'Смотреть' : 'Открыть материал'}</button>
+      <button class="sq ${fav?'on':''}" id="favb">${IC.mark}</button>
+    </div>
+    <div class="about"><div class="lbl">Что внутри</div>
+      ${e.points.map((p,i) => `<div class="pt"><div class="n">${String(i+1).padStart(2,'0')}</div><p>${esc(p)}</p></div>`).join('')}
+    </div>
   </div>`;
 }
 function Episode(id){
   const e = ep(id); if (!e) return Home();
+  if (!isPod(e)) return Material(e);
   const fav = favs.includes(id);
   return `<div class="view fade">
     <button class="back" data-back>${IC.chev}Лента</button>
     <div class="card glow cover">
       <div class="lbl">Подкаст · ${esc(e.rubric)}</div>
       <div class="mic">${IC.mic}</div>
-      <h1 class="h-bebas">${esc(e.cover)}</h1>
+      <h1 class="h-bebas" style="font-size:${coverSize(e.cover)}px">${esc(e.cover)}</h1>
       <div class="script">${esc(e.script)}</div>
     </div>
     <h2 class="h-bebas ep-title">Подкаст: ${esc(e.title)}</h2>
@@ -473,9 +634,22 @@ document.addEventListener('click', e => {
   if (e.target.closest('#req')) { haptic(); toast('Запрос отправлен — я скоро открою доступ'); }
 });
 
+function bindFav(id){
+  const b = $('#favb'); if (!b) return;
+  b.onclick = () => { haptic(); const i = favs.indexOf(id); i<0 ? favs.push(id) : favs.splice(i,1); store.set('favs', favs);
+    b.classList.toggle('on', i<0); toast(i<0 ? 'Добавлено в избранное' : 'Убрано из избранного'); };
+}
 function bindEpisode(){
+  const om = $('#openm');
+  if (om) { const id = location.hash.slice(5); om.onclick = () => { haptic(); toast('В демо материалы закрыты — откроются в полной версии'); }; bindFav(id); return; }
   const sk = $('#seek'); if (!sk) return;
   const id = sk.dataset.id;
+  if (!ep(id).file) {
+    ['#big','#b15','#f15'].forEach(s => $(s).onclick = () => canPlay(id));
+    sk.addEventListener('pointerdown', () => canPlay(id));
+    $('#spd').onclick = () => canPlay(id);
+    bindFav(id); return;
+  }
   $('#big').onclick = () => toggle(id);
   $('#b15').onclick = () => { if (cur!==id) load(id); skip(-15); };
   $('#f15').onclick = () => { if (cur!==id) load(id); skip(15); };
