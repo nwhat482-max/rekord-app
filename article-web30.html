@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конверсионный 30-минутный вебинар</title>
+<meta name="claude:search" content="Статья по подкасту о том, как провести короткий конверсионный вебинар за 30 минут. Содержание, четыре принципа чёткости, поминутная схема эфира, разбор блоков и ключевые выводы. Тёмная страница с золотыми акцентами, похожа на лонгрид или конспект урока.">
+<style>
+@font-face{font-family:'Bebas';src:url(fonts/BebasNeue-Bold.otf) format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url(fonts/f105.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url(fonts/f107.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Marck';font-display:swap;src:url(fonts/f13.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Marck';font-display:swap;src:url(fonts/f12.woff2) format('woff2');unicode-range:U+0000-00FF}
+:root{color-scheme:dark;
+  --bg:#0a0a0b;--card:#141416;--card2:#1b1b1e;--line:rgba(255,255,255,.08);
+  --text:#f4efe6;--muted:#a7a29a;--gold:#d8b673;--g1:#efd7a2;--g2:#b48d55;
+  --grad:linear-gradient(135deg,var(--g1),var(--g2));--red:#e07a6a;--ok:#9cc59a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Manrope',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+h1,h2,.bebas{font-family:'Bebas',Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+.script{font-family:'Marck',cursive;color:var(--gold);line-height:1}
+.lbl{font-size:13px;font-weight:800;color:var(--gold)}
+p{margin:0 0 14px}
+b,strong{color:#fff}
+a{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;padding:30px 24px 28px;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(216,182,115,.32),transparent 58%);pointer-events:none}
+.hero h1{font-size:clamp(48px,13vw,76px);margin:12px 0 0;position:relative}
+.hero .script{font-size:clamp(32px,8vw,44px);margin-top:4px;position:relative}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.clock{position:absolute;right:-46px;bottom:-56px;width:210px;height:210px;opacity:.35;pointer-events:none}
+
+.lead{font-size:18px;line-height:1.6;margin:26px 2px 0}
+.lead b{color:var(--g1)}
+
+/* toc */
+.toc{margin:30px 0 0;padding:20px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.toc h2{font-size:30px;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-top:1px solid var(--line)}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:11px 0;color:var(--text);text-decoration:none;font-weight:600;min-height:44px}
+.toc a::before{content:counter(t);font-family:'Bebas',sans-serif;font-size:24px;color:var(--gold);width:18px;flex:none}
+.toc a:hover,.toc a:focus-visible{color:var(--g1)}
+
+section{margin-top:54px}
+section>h2{font-size:clamp(36px,9vw,48px);margin:0 0 6px}
+section>.script{font-size:30px;margin-bottom:18px}
+
+/* compare bars */
+.cmp{display:grid;gap:14px;margin:22px 0;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.cmp .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;font-weight:700}
+.cmp .track{height:34px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g1)}
+.cmp .bar{height:100%;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-size:13px;white-space:nowrap}
+.cmp .long{background:#3a3833;color:var(--muted)}
+.cmp .short{background:var(--grad);color:#1a140a}
+.cmp small{grid-column:1/-1;color:var(--muted);font-weight:500;font-size:13px}
+
+/* four clarities */
+.four{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
+.four .c{padding:18px 16px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.four .c:nth-child(2),.four .c:nth-child(4){text-align:right}
+.four .c .n{font-family:'Bebas',sans-serif;font-size:22px;color:var(--gold)}
+.four .c h3{margin:2px 0 6px;font-size:17px}
+.four .c p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.four .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:var(--grad);display:grid;place-items:center;text-align:center;color:#1a140a;box-shadow:0 0 0 8px var(--bg),0 10px 40px rgba(216,182,115,.35)}
+.four .core span{font-family:'Bebas',sans-serif;font-size:26px;line-height:.9}
+.four .core small{display:block;font-size:11px;font-weight:800;margin-top:3px}
+@media(max-width:420px){.four .c{min-height:170px}.four .c:nth-child(odd){padding-right:30px}.four .c:nth-child(even){padding-left:30px}.four .core{width:92px;height:92px}.four .core span{font-size:21px}}
+
+h3.sub{font-size:20px;margin:34px 0 10px;display:flex;gap:12px;align-items:baseline}
+h3.sub .n{font-family:'Bebas',sans-serif;font-size:30px;color:var(--gold);font-weight:700}
+
+/* bad / good */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.vs div{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.vs .bad{border-color:rgba(224,122,106,.35)}
+.vs .good{border-color:rgba(216,182,115,.5);background:linear-gradient(180deg,rgba(216,182,115,.12),var(--card))}
+.vs span{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+.vs .bad span{color:var(--red)}.vs .good span{color:var(--gold)}
+.vs q{font-weight:700;quotes:"«" "»"}
+
+/* decision test */
+.test{margin:18px 0;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.test .qq{padding:14px 16px;border-radius:14px;background:var(--card2);font-weight:700;text-align:center}
+.test .arrows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.test .arrows div{position:relative;padding:28px 12px 12px;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}
+.test .arrows div::before{content:"";position:absolute;top:6px;left:50%;width:2px;height:14px;background:currentColor;opacity:.6}
+.test .yes{background:rgba(216,182,115,.12);color:var(--g1)}
+.test .no{background:rgba(224,122,106,.1);color:#f0b3a8}
+.test b{display:block;font-size:15px;color:inherit}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.ideas span{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid rgba(216,182,115,.4);color:var(--g1)}
+
+.quote{margin:22px 0;padding:4px 0 4px 18px;border-left:2px solid var(--gold);font-size:18px;line-height:1.5;font-weight:600}
+
+/* timeline */
+.tl{margin:22px 0 8px;padding:22px 18px 18px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.tl .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.tl .head .bebas{font-size:30px}
+.tl .head small{color:var(--muted);font-size:13px;font-weight:700}
+.strip{display:flex;height:64px;border-radius:14px;overflow:hidden;gap:3px}
+.strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:'Bebas',sans-serif;font-size:26px;line-height:.9}
+.strip div small{font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;margin-top:3px;opacity:.85}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-top:6px}
+.blocks{display:grid;gap:10px;margin-top:18px}
+.blk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px 14px 14px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.blk .t{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;font-family:'Bebas',sans-serif;font-size:28px;line-height:.85}
+.blk .t small{font-family:'Manrope',sans-serif;font-size:10px;font-weight:800}
+.blk h4{margin:0 0 2px;font-size:16.5px}
+.blk .when{font-size:12.5px;color:var(--gold);font-weight:700}
+.blk p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.s1{background:#efd7a2;color:#1a140a}.s2{background:#d8b673;color:#1a140a}.s3{background:#b48d55;color:#1a140a}.s4{background:#7d6440;color:#f4efe6}.s5{background:#f4efe6;color:#1a140a}
+
+/* content split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px 0;border-radius:16px;overflow:hidden}
+.split>div{padding:16px;background:var(--card2)}
+.split>div:first-child{background:rgba(216,182,115,.16)}
+.split .bebas{font-size:24px;color:var(--gold)}
+.split h4{margin:2px 0 4px;font-size:15px}
+.split p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+/* Q&A loop */
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.loop span{padding:9px 14px;border-radius:12px;background:var(--card2);font-weight:700;font-size:14px}
+.loop span.g{background:var(--grad);color:#1a140a}
+.loop i{font-style:normal;color:var(--gold);font-weight:800}
+.loop em{font-style:normal;margin-left:auto;font-family:'Bebas',sans-serif;font-size:26px;color:var(--gold)}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.who div{padding:14px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.who b{display:block;font-family:'Bebas',sans-serif;font-weight:700;font-size:24px;color:var(--g1)}
+
+/* takeaways */
+.keys{margin-top:58px;padding:26px 22px;border-radius:28px;background:var(--card);border:1px solid rgba(216,182,115,.35);position:relative;overflow:hidden}
+.keys::before{content:"";position:absolute;inset:0;background:radial-gradient(100% 60% at 0% 0%,rgba(216,182,115,.2),transparent 60%);pointer-events:none}
+.keys h2{font-size:clamp(38px,10vw,52px);margin:0;position:relative}
+.keys .script{font-size:30px;margin:2px 0 16px;position:relative}
+.keys ol{list-style:none;margin:0;padding:0;counter-reset:k;position:relative}
+.keys li{counter-increment:k;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.keys li::before{content:counter(k);width:32px;height:32px;border-radius:50%;background:var(--grad);color:#1a140a;display:grid;place-items:center;font-family:'Bebas',sans-serif;font-size:20px}
+.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+.foot .script{font-size:26px;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="lbl">Продажи · конспект подкаста</div>
+  <h1>Вебинар<br>за 30 минут</h1>
+  <div class="script">который конвертит</div>
+  <div class="meta"><span class="chip">7 мин чтения</span><span class="chip">Подкаст 10:08</span><span class="chip">Структура + схема эфира</span></div>
+  <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="22"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#d8b673" stroke-width="22" stroke-dasharray="245 490" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<p class="lead">Короткий вебинар работает не за счёт глубины прогрева, а за счёт <b>точности</b>. Когда чёткие тема, причина прийти, время и оффер, 30 минут в эфире дают больше регистраций, доходимости и оплат, чем двухчасовой вебинар.</p>
+
+<nav class="toc" aria-label="Содержание">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#diff">Чем 30 минут отличаются от обычного вебинара</a></li>
+    <li><a href="#four">Четыре чёткости: на чём держится конверсия</a></li>
+    <li><a href="#timing">Тайминг эфира по минутам</a></li>
+    <li><a href="#who">Кому и для каких чеков подходит формат</a></li>
+    <li><a href="#keys">Ключевые выводы</a></li>
+  </ol>
+</nav>
+
+<section id="diff">
+  <h2>Главное отличие — чёткость</h2>
+  <div class="script">а не только длина</div>
+  <p>Обычный вебинар длится от часа до двух. Тридцатиминутный — это очень короткий контакт с аудиторией. За это время нужно попасть в боль и запрос, дать причину досидеть до конца и причину купить.</p>
+  <div class="cmp" role="img" aria-label="Сравнение длительности: обычный вебинар 60–120 минут, короткий — 30 минут">
+    <div class="row">Обычный<div class="track"><div class="bar long" style="width:100%">60–120 минут</div></div></div>
+    <div class="row">Короткий<div class="track"><div class="bar short" style="width:25%"></div>30 минут</div></div>
+    <small>Времени на глубокий прогрев нет, поэтому каждая минута работает на одну задачу.</small>
+  </div>
+  <p>Поэтому главный критерий хорошего короткого вебинара — <b>чёткость во всём</b>. Если её нет, 30 минут превращаются в скомканный эфир без продаж.</p>
+</section>
+
+<section id="four">
+  <h2>Четыре чёткости</h2>
+  <div class="script">на чём держится конверсия</div>
+  <div class="four">
+    <div class="c"><div class="n">01</div><h3>Чёткий смысл</h3><p>Узкая тема с понятным результатом</p></div>
+    <div class="c"><div class="n">02</div><h3>Причина быть онлайн</h3><p>Плюшка, ради которой стоит прийти вовремя</p></div>
+    <div class="c"><div class="n">03</div><h3>Чёткое время</h3><p>Таймер обратного отсчёта на весь эфир</p></div>
+    <div class="c"><div class="n">04</div><h3>Причина купить сейчас</h3><p>Супербонусы только для этого эфира</p></div>
+    <div class="core"><div><span>Чёт&shy;кость</span><small>во всём</small></div></div>
+  </div>
+
+  <h3 class="sub"><span class="n">01</span>Тема должна быть экстрачёткой</h3>
+  <p>Не стоит ставить короткий вебинар на абстрактную тему: широкий вопрос за 30 минут не раскрыть, а размытый запрос не приведёт людей. Люди приходят за конкретным решением конкретной задачи.</p>
+  <div class="vs">
+    <div class="bad"><span>Слишком широко</span><q>Как делать запуски</q></div>
+    <div class="good"><span>Чётко</span><q>Как собрать команду, которая будет делать всё за вас: пошаговая инструкция</q></div>
+  </div>
+
+  <h3 class="sub"><span class="n">02</span>Сверхсильная причина быть онлайн</h3>
+  <p>Нужен материал, который получают только участники эфира. Главное — он должен быть ценным сам по себе.</p>
+  <div class="ideas"><span>Интерактивная майнд-карта</span><span>Подкаст на новую тему</span><span>Рабочее пространство</span><span>Файл или шаблон</span></div>
+  <div class="test" role="img" aria-label="Проверка плюшки: если бы на эфир пришли только ради неё — оставляем, если нет — заменяем">
+    <div class="qq">Пришли бы вы на эфир только ради этой плюшки?</div>
+    <div class="arrows">
+      <div class="yes"><b>Да</b>Хорошая причина быть онлайн, оставляем</div>
+      <div class="no"><b>Нет</b>Слабая причина, меняем на другую</div>
+    </div>
+  </div>
+  <p>Этот вопрос полезно задать и себе, и аудитории.</p>
+
+  <h3 class="sub"><span class="n">03</span>Таймер на весь эфир</h3>
+  <p>Заранее предупредите: вебинар идёт ровно 30 минут, опаздывать нельзя, выделите это время в плотном графике. А во время эфира держите на экране таймер обратного отсчёта.</p>
+  <div class="quote">Люди пришли вовремя и досидели до конца, потому что видели, сколько ещё осталось.</div>
+
+  <h3 class="sub"><span class="n">04</span>Супербонусы за покупку сейчас</h3>
+  <p>На коротком эфире решает не глубина прогрева, а его точность, в том числе в продаже. Бонус должен быть настолько весомым, что ради него одного можно купить.</p>
+  <div class="vs">
+    <div class="good"><span>Пример</span>Не 2 месяца работы, а <b>2,5 месяца</b> — только при покупке с этого вебинара</div>
+    <div class="good"><span>Ещё варианты</span>Дополнительный урок или эксклюзивный материал к продукту</div>
+  </div>
+</section>
+
+<section id="timing">
+  <h2>Тайминг по минутам</h2>
+  <div class="script">ровно 30, без рассусоливаний</div>
+  <p>Таймер на экране работает весь эфир. Вот как распределяется время внутри.</p>
+
+  <div class="tl">
+    <div class="head"><span class="bebas">Схема эфира</span><small>30 минут</small></div>
+    <div class="strip" role="img" aria-label="Оргвопросы 5 минут, контент 10, продажи 5, вопросы 7, призыв 3">
+      <div class="s1" style="flex:5">5<small>орг</small></div>
+      <div class="s2" style="flex:10">10<small>контент</small></div>
+      <div class="s3" style="flex:5">5<small>продажи</small></div>
+      <div class="s4" style="flex:7">7<small>вопросы</small></div>
+      <div class="s5" style="flex:3">3<small>CTA</small></div>
+    </div>
+    <div class="ticks"><span>0:00</span><span>15:00</span><span>30:00</span></div>
+
+    <div class="blocks">
+      <div class="blk"><div class="t s1">5<small>мин</small></div><div><h4>Организационные вопросы</h4><div class="when">0:00 – 5:00</div><p>Что будет сегодня, для кого этот вебинар, что разберём и как участникам вести себя эффективнее: например, готовиться записывать или вникать в тему, которой больше нигде не будет.</p></div></div>
+      <div class="blk"><div class="t s2">10<small>мин</small></div><div><h4>Контентная часть</h4><div class="when">5:00 – 15:00</div><p>Одна конкретная тема. Половину времени — смыслы, половину — практика.</p></div></div>
+      <div class="blk"><div class="t s3">5<small>мин</small></div><div><h4>Окно продаж</h4><div class="when">15:00 – 20:00</div><p>Запускаем отдельный таймер: «У вас 5 минут, чтобы оставить заявку, купить или забронировать». Рассказываем, что за продукт, что внутри, почему он и почему именно сейчас — через продуктовые триггеры, бонусы и цену.</p></div></div>
+      <div class="blk"><div class="t s4">7<small>мин</small></div><div><h4>Ответы на вопросы</h4><div class="when">20:00 – 27:00</div><p>Вопросы заранее собраны в соцсетях. Короткий вопрос, короткий ответ, подводка к продукту. Успеваем разобрать 2–3 самых больных.</p></div></div>
+      <div class="blk"><div class="t s5">3<small>мин</small></div><div><h4>Финальный призыв</h4><div class="when">27:00 – 30:00</div><p>Ещё раз: оставляйте заявку и покупайте сейчас, потому что сейчас самые выгодные условия.</p></div></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Как уместить контент в 10 минут</h3>
+  <div class="split">
+    <div><div class="bebas">5 мин</div><h4>Смыслы</h4><p>Трансформируем запрос. Например, разбиваем убеждение «найду волшебного человека, и всё закроется само».</p></div>
+    <div><div class="bebas">5 мин</div><h4>Практика</h4><p>Советы по найму и упражнение: как понять, эффективен ли сотрудник сейчас.</p></div>
+  </div>
+  <p>Десяти минут хватает, чтобы изменить запрос, донести смыслы и дать практику, если тема узкая. Блок получается насыщенным и ярким, а не растянутым.</p>
+
+  <h3 class="sub">Как устроен блок вопросов</h3>
+  <div class="loop" role="img" aria-label="Цикл: вопрос, ответ, подводка к продукту, повторить 2–3 раза">
+    <span>Вопрос</span><i>→</i><span>Короткий ответ</span><i>→</i><span class="g">Подводка к продукту</span><em>× 2–3</em>
+  </div>
+  <p>Пример вопроса по теме найма: «Что делать, если в команде постоянно текучка?» Ответ — 1–2 минуты, затем мостик к тому, как это решается в продукте.</p>
+</section>
+
+<section id="who">
+  <h2>Кому подходит формат</h2>
+  <div class="script">особенно сейчас</div>
+  <p>Внимание людей рассеяно, на все эфиры подряд уже никто не ходит. Короткий формат приводит тех, кто обычно пропускает долгие мероприятия: занятых и высокоосознанных. Им понятно, что всё по делу, без растягивания. Они видят пользу и экспертность, узнают про продукт и досиживают до конца.</p>
+  <div class="who">
+    <div><b>Низкий</b>чек</div>
+    <div><b>Средний</b>чек</div>
+    <div><b>Высокий</b>чек</div>
+  </div>
+  <p>Формат работает на продуктах любого чека. Иногда 30 минут эффективнее двух часов онлайн.</p>
+</section>
+
+<aside class="keys" id="keys">
+  <h2>Ключевые выводы</h2>
+  <div class="script">забрать с собой</div>
+  <ol>
+    <li>Короткий вебинар продаёт за счёт точности, а не глубины прогрева. Чёткость нужна на каждом этапе.</li>
+    <li>Берите узкую тему с конкретным результатом: «как собрать команду», а не «как делать запуски».</li>
+    <li>Причина быть онлайн проходит тест: пришли бы люди только ради неё? Если нет — меняйте.</li>
+    <li>Таймер обратного отсчёта на весь эфир повышает доходимость и удержание до конца.</li>
+    <li>Бонус за покупку сейчас должен быть настолько весомым, что ради него одного можно купить.</li>
+    <li>Схема: 5 орг · 10 контент · 5 продажи · 7 вопросов · 3 призыв. Ровно 30 минут.</li>
+    <li>Вопросы собирайте заранее и каждый ответ ведите к продукту.</li>
+  </ol>
+</aside>
+
+<div class="foot"><span class="script">слушать полностью</span>Подкаст «Конверсионный 30-минутный вебинар» · 10:08</div>
+
+</main>
+<script>{document.addEventListener("click",e=>{const a=e.target.closest("a[href^=\"#\"]");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}})}</script>
+</body>
+</html>

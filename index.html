@@ -177,6 +177,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-20px);opacity:0;background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:.25s;z-index:50;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .25s ease}
+/* конспект-статья */
+.readc{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:20px 18px 20px 22px;text-align:left}
+.readc .grow{flex:1;min-width:0;position:relative}
+.readc .h-bebas{font-size:34px;margin:8px 0 4px}
+.readc small{color:var(--muted);font-size:14px}
+.readc .pbtn{position:relative}
+.readc .pbtn svg{width:10px;height:18px;stroke:#1a1408;fill:none;stroke-width:2.6;transform:scaleX(-1)}
+.reader{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:flex;flex-direction:column;background:var(--bg);z-index:40}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+.rbar .back{margin:0}
+.rbar span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.reader iframe{flex:1;width:100%;border:0;background:var(--bg)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -221,7 +233,7 @@ const EPISODES = [
       'Как придумать свою концептуальную упаковку — ранги, цвета, уровни',
       'Куда вести человека в конце воронки'
     ]},
-  { id:'web30', rubric:'Продажи', file:'audio/web30.m4a', dur:'10:08',
+  { id:'web30', rubric:'Продажи', file:'audio/web30.m4a', dur:'10:08', article:'article-web30.html', read:'7 мин',
     title:'Конверсионный 30-минутный вебинар', cover:'30 минут', script:'конверсионный вебинар',
     desc:'Структура короткого вебинара, который даёт регистрации, доходимость и оплаты',
     points:[
@@ -622,9 +634,23 @@ function Episode(id){
       </div>
     </div>
 
+    ${e.article ? `<button class="card glow readc" data-go="#/read/${id}">
+      <div class="grow"><div class="lbl">Конспект · ${esc(e.read||'')} чтения</div>
+        <div class="h-bebas">Читать статью</div>
+        <small>Схема эфира и ключевые выводы</small></div>
+      <span class="pbtn">${IC.chev}</span>
+    </button>` : ''}
+
     <div class="about"><div class="lbl">О чём выпуск</div>
       ${e.points.map((p,i) => `<div class="pt"><div class="n">${String(i+1).padStart(2,'0')}</div><p>${esc(p)}</p></div>`).join('')}
     </div>
+  </div>`;
+}
+function Reader(id){
+  const e = ep(id); if (!e || !e.article) return Home();
+  return `<div class="reader">
+    <div class="rbar"><button class="back" data-back>${IC.chev}Выпуск</button><span>${esc(e.cover)}</span></div>
+    <iframe src="${esc(e.article)}" title="${esc(e.title)}"></iframe>
   </div>`;
 }
 function Locked(){
@@ -643,6 +669,7 @@ function render(){
   let html, tab = h;
   document.body.classList.remove('hide-tabs');
   if (h.startsWith('#/ep/')) { html = Episode(h.slice(5)); tab = '#/'; }
+  else if (h.startsWith('#/read/')) { html = Reader(h.slice(7)); tab = '#/'; document.body.classList.add('hide-tabs'); }
   else if (h.startsWith('#/rubric/')) { html = Rubric(decodeURIComponent(h.slice(9))); tab = '#/rubrics'; }
   else if (h === '#/rubrics') html = Rubrics();
   else if (h === '#/fav') html = Fav();
@@ -651,7 +678,7 @@ function render(){
   else { html = Home(); tab = '#/'; }
   $('#view').innerHTML = html;
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.r === tab));
-  const sub = h.startsWith('#/ep/') || h.startsWith('#/rubric/');
+  const sub = h.startsWith('#/ep/') || h.startsWith('#/rubric/') || h.startsWith('#/read/');
   if (tg && tg.BackButton) { sub ? tg.BackButton.show() : tg.BackButton.hide(); }
   window.scrollTo(0, 0);
   bindEpisode();
